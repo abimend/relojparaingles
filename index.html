@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reloj Interactivo</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .clock {
+    width: 80vw;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border: 8px solid #5b3a1a;
+    border-radius: 50%;
+    position: relative;
+    background: #fff;
+  }
+
+  .number {
+    position: absolute;
+    font-weight: bold;
+    color: red;
+    transform: translate(-50%, -50%);
+    font-size: clamp(16px, 4vw, 28px);
+    }
+
+  /* Posiciones de números */
+  .n12 { top: 5%; left: 50%; }
+  .n3 { top: 50%; left: 95%; }
+  .n9 { top: 50%; left: 5%; }
+
+  .n1 { top: 15%; left: 78%; }
+  .n2 { top: 32%; left: 92%; }
+  .n4 { top: 72%; left: 88%; }
+  .n5 { top: 85%; left: 72%; }
+  .n6 { top: 92%; left: 50%; }
+  .n7 { top: 85%; left: 28%; }
+  .n8 { top: 72%; left: 12%; }
+  .n10 { top: 32%; left: 8%; }
+  .n11 { top: 15%; left: 22%; }
+
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  .hour {
+    width: 8px;
+    height: 60px;
+    background: #8bc34a;
+  }
+
+  .minute {
+    width: 6px;
+    height: 90px;
+    background: #ffc107;
+  }
+
+  .center {
+    width: 14px;
+    height: 14px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .controls {
+    margin-top: 20px;
+    width: 90%;
+    max-width: 300px;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+
+  input[type=range] {
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="clock" id="clock">
+  <!-- Números -->
+  <div class="number n12">12</div>
+  <div class="number n1">1</div>
+  <div class="number n2">2</div>
+  <div class="number n3">3</div>
+  <div class="number n4">4</div>
+  <div class="number n5">5</div>
+  <div class="number n6">6</div>
+  <div class="number n7">7</div>
+  <div class="number n8">8</div>
+  <div class="number n9">9</div>
+  <div class="number n10">10</div>
+  <div class="number n11">11</div>
+
+  <!-- Manecillas -->
+  <div class="hand hour" id="hourHand"></div>
+  <div class="hand minute" id="minuteHand"></div>
+  <div class="center"></div>
+</div>
+
+<div class="controls">
+  <label>Hora: <span id="hourValue">12</span></label>
+  <input type="range" id="hour" min="0" max="11" value="0">
+
+  <label>Minutos: <span id="minuteValue">0</span></label>
+  <input type="range" id="minute" min="0" max="59" value="0">
+</div>
+
+<script>
+  const hourHand = document.getElementById("hourHand");
+  const minuteHand = document.getElementById("minuteHand");
+
+  const hourInput = document.getElementById("hour");
+  const minuteInput = document.getElementById("minute");
+
+  const hourValue = document.getElementById("hourValue");
+  const minuteValue = document.getElementById("minuteValue");
+
+  function updateClock() {
+    const hour = parseInt(hourInput.value);
+    const minute = parseInt(minuteInput.value);
+
+    // Rotaciones
+    const minuteDeg = minute * 6;
+    const hourDeg = (hour * 30) + (minute * 0.5);
+
+    hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+    minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+    hourValue.textContent = hour;
+    minuteValue.textContent = minute;
+  }
+
+  hourInput.addEventListener("input", updateClock);
+  minuteInput.addEventListener("input", updateClock);
+
+  updateClock();
+</script>
+
+</body>
+</html>
